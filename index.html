@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Analisis Survei Perbandingan Penggunaan Tingkatan Bahasa Pemrograman - Mahasiswa Teknik Informatika UNNES</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root{--bg:#e6f7ff;--panel:#dff6ff;--muted:#0b2540;--accent:#0ea5e9;--accent-strong:#06b6d4;--card:#ffffff}
+  body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:var(--muted);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1100px;margin:22px auto;padding:18px}
+    .layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+  .panel{background:var(--panel);padding:16px;border-radius:12px}
+  .card{background:var(--card);padding:14px;border-radius:10px;margin-top:12px;box-shadow:0 8px 24px rgba(11,37,64,0.06)}
+    h1{font-size:20px;margin:0 0 6px}
+    .muted{color:var(--muted);font-size:13px}
+    /* Compact table styles */
+    table.compact{width:100%;border-collapse:collapse;font-size:13px}
+  table.compact th, table.compact td{padding:6px 8px;border-bottom:1px solid rgba(11,37,64,0.06);color:var(--muted)}
+  table.compact th{color:var(--muted);font-weight:700;text-align:left}
+    tr.main-row{cursor:pointer}
+    tr.details{background:rgba(255,255,255,0.01);display:none}
+  .small{font-size:12px;color:var(--muted)}
+  .controls{display:flex;gap:8px;align-items:center}
+  .controls input{flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(11,37,64,0.08);background:transparent;color:var(--muted)}
+  .btn{padding:8px 10px;border-radius:8px;background:var(--accent);border:none;color:white;cursor:pointer}
+  .ghost{background:transparent;border:1px solid rgba(11,37,64,0.06);color:var(--muted)}
+  table.compact th, table.compact td{transition:all .12s ease}
+    @media (max-width:880px){.layout{grid-template-columns:1fr} .controls{flex-direction:column;align-items:stretch}}
+    @media (min-width:900px){
+      aside.panel{position:sticky;top:20px;height:calc(100vh - 60px);overflow:auto;padding-right:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent-strong));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;box-shadow:0 6px 18px rgba(14,165,233,0.12)">UN</div>
+      <div>
+  <h1 style="line-height:1.05">Analisis Survei Perbandingan Penggunaan Tingkatan Bahasa<br>Pemrograman bagi Mahasiswa Teknik Informatika<br>Universitas Negeri Semarang</h1>
+  <div class="muted">Contoh 25 responden — ringkasan statistik dan distribusi bahasa pemrograman</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="card">
+          <div style="font-weight:600;color:var(--accent)">Pendahuluan</div>
+          <div class="muted" style="margin-top:8px">Halaman ini menyajikan ringkasan deskriptif dari sampel 25 responden (Tabel 2). Tujuan: menampilkan ukuran pemusatan dan sebaran untuk kolom "Bahasa yang Sering Digunakan" serta visual distribusi bahasa. Tampilan ini dirancang agar ringkas, cerah, dan mudah dipelajari.</div>
+          <div style="margin-top:10px;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4));box-shadow:0 4px 12px rgba(11,37,64,0.04)">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--muted)">Ukuran Statistik (singkat)</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.4">
+              <div style="margin-bottom:6px"><strong>Mean (Rata-rata)</strong> — jumlah semua nilai dibagi jumlah observasi. Contoh: jika 3 bahasa dicatat [A, A, B] maka rata-rata frekuensi A = (2+0+0)/3 (lihat nilai di samping pada <em>Rata-rata per bahasa</em>).</div>
+              <div style="margin-bottom:6px"><strong>Median</strong> — nilai tengah setelah data diurutkan; lebih tahan terhadap nilai ekstrim. Jika frekuensi bahasa adalah [1,2,5], median = 2.</div>
+              <div style="margin-bottom:6px"><strong>Modus</strong> — nilai yang paling sering muncul (bahasa paling umum). Di samping ditampilkan nama modus dan jumlahnya.</div>
+              <div><strong>Simpangan baku</strong> — ukuran sebaran (standar deviasi) yang menunjukkan seberapa jauh nilai-nilai menyebar dari rata-rata; nilai lebih kecil = lebih homogen.</div>
+            </div>
+            <div class="small" style="margin-top:8px;color:#0b2540">Catatan: Angka pada panel "Ringkasan Bahasa" di samping diperbarui otomatis dari data responden. Gunakan histogram/diagram untuk melihat distribusi lebih jelas.</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <div class="muted">Ringkasan Bahasa</div>
+          <div style="margin-top:8px">
+            <div class="small">Rata-rata per bahasa: <strong id="avgLang">-</strong></div>
+            <div class="small">Median: <strong id="medianLang">-</strong></div>
+            <div class="small">Simpangan baku: <strong id="stdLang">-</strong></div>
+            <div class="small">Modus: <strong id="modeLang">-</strong></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <canvas id="langPie" style="width:100%;height:160px"></canvas>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <canvas id="langBar" style="width:100%;height:160px"></canvas>
+        </div>
+      </aside>
+
+      <main>
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Ringkasan Statistik</strong>
+              <div class="small">Ikhtisar cepat dari ukuran pemusatan dan sebaran untuk kolom bahasa.</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Rata-rata per bahasa: <strong id="avgLangMini">-</strong></div>
+              <div class="small">Median: <strong id="medianLangMini">-</strong></div>
+              <div class="small">Simpangan baku: <strong id="stdLangMini">-</strong></div>
+              <div class="small">Modus: <strong id="modeLangMini">-</strong></div>
+            </div>
+          </div>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">Panel ini menampilkan ringkasan singkat; lihat Diagram di sidebar untuk distribusi visual. Angka diperbarui otomatis dari data responden.</div>
+        </section>
+
+        <section class="card">
+          <strong>Tujuan</strong>
+          <div class="small" style="margin-top:8px;color:var(--muted)">Menjelaskan karakteristik distribusi bahasa pemrograman yang sering digunakan oleh sampel responden, serta memberikan ukuran pemusatan (mean, median, modus) dan ukuran sebaran (simpangan baku) untuk membantu analisis dasar.</div>
+        </section>
+
+        <section class="card">
+          <strong>Metodologi</strong>
+          <div class="small" style="margin-top:8px;color:var(--muted)">
+            Data sampel (25 responden) diambil dari Tabel 2 studi. Kolom "Bahasa yang Sering Digunakan" diparsing untuk mengidentifikasi bahasa tersendiri (memisah dengan koma/;/). Statistik dihitung pada frekuensi kemunculan tiap bahasa.
+          </div>
+        </section>
+
+        <section class="card">
+          <strong>Cara Membaca Hasil</strong>
+          <ul class="small" style="margin-top:8px;color:var(--muted);padding-left:18px">
+            <li><strong>Mean</strong> memberi gambaran rata-rata frekuensi bahasa pada sampel.</li>
+            <li><strong>Median</strong> berguna jika ada nilai ekstrem (outlier).</li>
+            <li><strong>Modus</strong> memperlihatkan bahasa paling umum.</li>
+            <li><strong>Simpangan baku</strong> menunjukkan seberapa variatif penggunaan bahasa antar responden.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <strong>Petunjuk Ekspor & Cetak</strong>
+          <div class="small" style="margin-top:8px;color:var(--muted)">Gunakan tombol "Export CSV" untuk menyimpan data responden. Untuk menyimpan grafik, klik kanan pada grafik lalu pilih "Save image as..." atau gunakan fitur cetak browser untuk membuat laporan PDF.</div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-width respondent section (moved below sidebar) -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;flex-direction:column">
+          <strong>Daftar Responden (compact)</strong>
+          <div class="small">Klik baris untuk lihat detail</div>
+        </div>
+        <div class="controls" style="width:60%">
+          <input id="tableSearch" placeholder="Cari nama, bahasa, atau alasan...">
+          <button id="clearSearch" class="btn ghost">Clear</button>
+          <button id="toggleDetailsAll" class="btn">Toggle details</button>
+          <button id="exportRespondentsCsv" class="btn">Export CSV</button>
+        </div>
+      </div>
+
+      <div style="overflow:auto;margin-top:10px">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+          <label class="small">Rows per page:
+            <select id="rowsPerPage" style="margin-left:6px;padding:4px;border-radius:6px;border:1px solid rgba(11,37,64,0.06)">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+          <label class="small" style="margin-left:6px">Dense view: <input id="denseToggle" type="checkbox" style="margin-left:6px"></label>
+          <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+            <button id="prevPage" class="btn ghost">Prev</button>
+            <span class="small" id="pageInfo">Page 1</span>
+            <button id="nextPage" class="btn ghost">Next</button>
+          </div>
+        </div>
+        <table id="respondentTable" class="compact" data-dense="false">
+          <thead>
+            <tr><th style="width:40px">No</th><th>Responden</th><th style="width:160px">Bahasa Utama</th><th style="width:60px">Sem</th></tr>
+          </thead>
+          <tbody>
+            <!-- rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer style="margin-top:12px;color:var(--muted);font-size:12px">Sumber: Tabel 2 — Survei (sample). Gunakan tombol Export untuk menyimpan CSV.</footer>
+  </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script>
+    // Compact respondents array
+    const respondents = [
+      {no:1,name:'Tafak Asfarian Kurniadi',semester:1,tingkat:'Menengah (C)',alasan:'Intuitif',bahasa:'C++',alasan_penggunaan:'Karena ringan'},
+      {no:2,name:'Aditya Rizqi Pradana',semester:1,tingkat:'Menengah (C)',alasan:'Pondasi dasar bahasa lain',bahasa:'C++',alasan_penggunaan:'Fleksibel dan mudah disesuaikan'},
+      {no:3,name:'Satriya Cahyo Wisely',semester:1,tingkat:'Tinggi (Python, Java, PHP)',alasan:'Sudah belajar dari SMK',bahasa:'PHP, JS',alasan_penggunaan:'Untuk pengembangan web'},
+      {no:4,name:'Danial Al Ghazali Walangadi',semester:1,tingkat:'Tinggi',alasan:'Mudah untuk pemula',bahasa:'Python',alasan_penggunaan:'Mudah dimengerti'},
+      {no:5,name:'Eriko Syah Putra Friyadi',semester:3,tingkat:'Menengah (C)',alasan:'Dipakai saat kuliah',bahasa:'C++',alasan_penggunaan:'Bahasa perkuliahan'},
+      {no:6,name:'Muhammad Zharfan Tanuwijaya',semester:1,tingkat:'Tinggi',alasan:'Dari pengalaman SMK',bahasa:'Python',alasan_penggunaan:'Sintaks sederhana'},
+      {no:7,name:'Muhammad Azzam Fadhlullah',semester:3,tingkat:'Menengah',alasan:'Materi kuliah',bahasa:'C++',alasan_penggunaan:'Sudah diajarkan'},
+      {no:8,name:'Arina Tira Sabela',semester:3,tingkat:'Menengah',alasan:'Logis dan efisien',bahasa:'C++',alasan_penggunaan:'Bahasa dasar'},
+      {no:9,name:'Muthia Nis Tiadah',semester:3,tingkat:'Menengah',alasan:'Konsisten',bahasa:'C++',alasan_penggunaan:'Sudah terbiasa'},
+      {no:10,name:'Fittra Marga Ardana',semester:3,tingkat:'Menengah',alasan:'Materi pokok',bahasa:'C++',alasan_penggunaan:'Digunakan dalam kuliah'},
+      {no:11,name:'Fatikha',semester:3,tingkat:'Tinggi',alasan:'Kreatif',bahasa:'Python',alasan_penggunaan:'Untuk data science'},
+      {no:12,name:'Ayu',semester:3,tingkat:'Tinggi',alasan:'Lebih ekspresif',bahasa:'PHP',alasan_penggunaan:'Web server side'},
+      {no:13,name:'Novitasari',semester:3,tingkat:'Menengah',alasan:'Dasar algoritma',bahasa:'C++',alasan_penggunaan:'Bahasa dasar kuliah'},
+      {no:14,name:'Maharani',semester:3,tingkat:'Tinggi',alasan:'Mudah dibaca',bahasa:'JavaScript',alasan_penggunaan:'Untuk frontend'},
+      {no:15,name:'Utomo',semester:3,tingkat:'Menengah',alasan:'Pondasi dasar',bahasa:'C++',alasan_penggunaan:'Dipakai di perkuliahan'},
+      {no:16,name:'Rohman',semester:3,tingkat:'Menengah',alasan:'Konsisten',bahasa:'C++',alasan_penggunaan:'Sudah terbiasa'},
+      {no:17,name:'Fahri',semester:3,tingkat:'Menengah',alasan:'Sintaks nyaman',bahasa:'C++',alasan_penggunaan:'Zona nyaman'},
+      {no:18,name:'Zerin Angelicca Philia',semester:3,tingkat:'Tinggi',alasan:'Mudah dipahami',bahasa:'C++',alasan_penggunaan:'Bahasa dasar'},
+      {no:19,name:'Faiq Khoirul Muna',semester:1,tingkat:'Menengah',alasan:'Logika bagus',bahasa:'C++',alasan_penggunaan:'Implementatif'},
+      {no:20,name:'Isna',semester:1,tingkat:'Menengah',alasan:'-',bahasa:'C++',alasan_penggunaan:'-'},
+      {no:21,name:'Ahmad Zaki',semester:1,tingkat:'Menengah',alasan:'Sejalan dengan mata kuliah',bahasa:'C++',alasan_penggunaan:'Produktif dan mudah'},
+      {no:22,name:'Siwi Yulinda',semester:3,tingkat:'Menengah',alasan:'Dipakai di UNNES',bahasa:'C++',alasan_penggunaan:'Sudah nyaman'},
+      {no:23,name:'Rizal Anas',semester:3,tingkat:'Tinggi',alasan:'Mudah dipelajari',bahasa:'C++, Python',alasan_penggunaan:'Diajarkan di kuliah'},
+      {no:24,name:'Gangsar Reka Pambudi',semester:1,tingkat:'Menengah',alasan:'Dasar fundamental',bahasa:'C++',alasan_penggunaan:'Bahasa dasar logika'},
+      {no:25,name:'Tsabitul Azmi Rizqullah',semester:1,tingkat:'Menengah',alasan:'Pas untuk memulai',bahasa:'C++',alasan_penggunaan:'Materi yang diajarkan'}
+    ];
+
+    function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // Pagination and dense view state
+    let currentPage = 1;
+    let rowsPerPage = Number(document.getElementById('rowsPerPage').value) || 10;
+    let denseMode = false;
+
+    function renderRespondents(){
+      const tbody = document.querySelector('#respondentTable tbody'); tbody.innerHTML = '';
+      // build filtered list based on search query
+      const q = (document.getElementById('tableSearch').value||'').toLowerCase().trim();
+      const filtered = respondents.filter(r=>{
+        const text = `${r.no} ${r.name} ${r.bahasa} ${r.alasan} ${r.tingkat} ${r.alasan_penggunaan}`.toLowerCase();
+        return q ? text.includes(q) : true;
+      });
+
+      // pagination
+      rowsPerPage = Number(document.getElementById('rowsPerPage').value) || 10;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / rowsPerPage));
+      if(currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * rowsPerPage;
+      const pageItems = filtered.slice(start, start + rowsPerPage);
+
+      pageItems.forEach(r=>{
+        const main = document.createElement('tr'); main.className = 'main-row';
+        main.dataset.idx = r.no;
+        main.innerHTML = `<td>${escapeHtml(r.no)}</td><td style="font-weight:600">${escapeHtml(r.name)}</td><td>${escapeHtml(r.bahasa)}</td><td class="small">${escapeHtml(r.semester)}</td>`;
+        const details = document.createElement('tr'); details.className = 'details';
+        details.innerHTML = `<td colspan="4" class="small">Tingkatan: ${escapeHtml(r.tingkat)} &nbsp;|&nbsp; Alasan: ${escapeHtml(r.alasan)} &nbsp;|&nbsp; Alasan penggunaan: ${escapeHtml(r.alasan_penggunaan)}</td>`;
+        tbody.appendChild(main); tbody.appendChild(details);
+      });
+
+      // adjust dense mode class
+      denseMode = document.getElementById('denseToggle').checked;
+      const table = document.getElementById('respondentTable');
+      if(denseMode){ table.style.fontSize = '12px'; table.querySelectorAll('td,th').forEach(td=>td.style.padding='4px 6px'); }
+      else { table.style.fontSize = ''; table.querySelectorAll('td,th').forEach(td=>td.style.padding='6px 8px'); }
+
+      // update pagination info
+      document.getElementById('pageInfo').textContent = `Page ${currentPage} / ${totalPages}`;
+
+      // row click -> toggle next row
+      document.querySelectorAll('tr.main-row').forEach(tr=>{
+        tr.addEventListener('click', ()=>{
+          const next = tr.nextElementSibling; if(!next) return; next.style.display = next.style.display === 'table-row' ? 'none' : 'table-row';
+        });
+      });
+    }
+
+    // parse languages and compute simple stats
+    function parseLanguageColumn(){
+      const langs = [];
+      respondents.forEach(r=>{ (String(r.bahasa||'')).split(/[;,\/]+/).map(s=>s.trim()).filter(Boolean).forEach(l=>langs.push(l)); });
+      return langs;
+    }
+    function computeCounts(arr){ const counts={}; arr.forEach(v=>counts[v]=(counts[v]||0)+1); return counts; }
+    function mean(arr){ return arr.reduce((a,b)=>a+b,0)/arr.length; }
+    function median(arr){ const s=[...arr].sort((a,b)=>a-b); const m=Math.floor(s.length/2); return s.length%2===0?(s[m-1]+s[m])/2:s[m]; }
+    function stddev(arr){ const m=mean(arr); return Math.sqrt(arr.reduce((s,x)=>s+Math.pow(x-m,2),0)/arr.length); }
+
+    function renderLanguageStats(){
+      const langs = parseLanguageColumn(); if(!langs.length) return;
+      const counts = computeCounts(langs); const values = Object.values(counts);
+  const avgVal = mean(values).toFixed(2);
+  const medVal = median(values).toFixed(2);
+  const stdVal = stddev(values).toFixed(2);
+  document.getElementById('avgLang').textContent = avgVal;
+  document.getElementById('medianLang').textContent = medVal;
+  document.getElementById('stdLang').textContent = stdVal;
+      const max = Math.max(...values); const modes = Object.keys(counts).filter(k=>counts[k]===max);
+  const modeText = modes.join(', ') + ` (${max})`;
+  document.getElementById('modeLang').textContent = modeText;
+
+  // also sync the mini summary fields in main content if present
+  const elAvgMini = document.getElementById('avgLangMini'); if(elAvgMini) elAvgMini.textContent = avgVal;
+  const elMedMini = document.getElementById('medianLangMini'); if(elMedMini) elMedMini.textContent = medVal;
+  const elStdMini = document.getElementById('stdLangMini'); if(elStdMini) elStdMini.textContent = stdVal;
+  const elModeMini = document.getElementById('modeLangMini'); if(elModeMini) elModeMini.textContent = modeText;
+
+      const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+      const labels = sorted.map(s=>s[0]); const data = sorted.map(s=>s[1]);
+  const pieCtx = document.getElementById('langPie').getContext('2d');
+  if(window._langChart) window._langChart.destroy();
+  window._langChart = new Chart(pieCtx, {
+    type: 'doughnut',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: data,
+        backgroundColor: ['#3b82f6', '#06b6d4', '#f97316', '#f43f5e', '#10b981', '#8b5cf6', '#f59e0b', '#ef4444']
+      }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#0b2540' }
+        }
+      }
+    }
+  });
+
+  // Vertical bar (diagram balok)
+  const barCtx = document.getElementById('langBar').getContext('2d');
+  if(window._langBar) window._langBar.destroy();
+  window._langBar = new Chart(barCtx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Jumlah responden',
+        data: data,
+        backgroundColor: ['#3b82f6', '#06b6d4', '#f97316', '#f43f5e', '#10b981', '#8b5cf6', '#f59e0b', '#ef4444']
+      }]
+    },
+    options: {
+      scales: {
+        x: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted') } },
+        y: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted') } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+    }
+
+    function exportRespondentsCsv(){
+      const cols=['No','Responden','Semester','Tingkatan','Alasan','Bahasa','Alasan Penggunaan'];
+      const rows = respondents.map(r=>[r.no,r.name,r.semester,r.tingkat,r.alasan,r.bahasa,r.alasan_penggunaan]);
+      const csv = [cols.join(',')].concat(rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""') }"`).join(','))).join('\n');
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='respondents_compact.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      renderRespondents(); renderLanguageStats();
+      const search = document.getElementById('tableSearch');
+      function doFilter(){ currentPage = 1; renderRespondents(); }
+      search.addEventListener('input', doFilter);
+      document.getElementById('clearSearch').addEventListener('click', ()=>{search.value=''; doFilter();});
+      document.getElementById('exportRespondentsCsv').addEventListener('click', exportRespondentsCsv);
+      const toggleAll = document.getElementById('toggleDetailsAll'); toggleAll.addEventListener('click', ()=>{
+        const anyVisible = Array.from(document.querySelectorAll('tr.details')).some(d=>d.style.display==='table-row');
+        document.querySelectorAll('tr.details').forEach(d=>d.style.display = anyVisible ? 'none' : 'table-row');
+      });
+
+      // pagination controls
+      document.getElementById('rowsPerPage').addEventListener('change', ()=>{ currentPage = 1; renderRespondents(); });
+      document.getElementById('denseToggle').addEventListener('change', ()=>{ renderRespondents(); });
+      document.getElementById('prevPage').addEventListener('click', ()=>{ if(currentPage>1){ currentPage--; renderRespondents(); }});
+      document.getElementById('nextPage').addEventListener('click', ()=>{ currentPage++; renderRespondents(); });
+    });
+  </script>
+</body>
+</html>
